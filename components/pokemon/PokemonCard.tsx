@@ -80,6 +80,7 @@ export default function PokemonCard({ pokemon }: PokemonCardProps) {
             sizes="(max-width: 600px) 50vw, (max-width: 900px) 33vw, 20vw"
             style={{ objectFit: 'contain' }}
             onLoad={() => setIsLoading(false)}
+            unoptimized
           />
         </Box>
       </Box>
