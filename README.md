@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pokedex App
+
+A modern, responsive Pokedex application built with Next.js 13+, Material-UI, Redux Toolkit, and TypeScript.
+
+![Next.js](https://img.shields.io/badge/Next.js-16.2.4-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![MUI](https://img.shields.io/badge/MUI-9-007FFF?logo=mui)
+![Redux](https://img.shields.io/badge/Redux_Toolkit-2.11-purple?logo=redux)
+
+## Features
+
+- **Browse Pokemon** - View all 1000+ Pokemon from the PokeAPI
+- **Search** - Filter Pokemon by name in real-time
+- **Pagination** - Navigate through Pokemon with 24 items per page
+- **Responsive Design** - Works on mobile, tablet, and desktop
+- **Loading States** - Skeleton loaders for smooth UX
+- **Error Handling** - Graceful error states with retry capability
+
+## Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| **Next.js 13+ (App Router)** | React framework with server components |
+| **TypeScript** | Type safety and better DX |
+| **Material-UI (MUI v9)** | UI component library |
+| **Redux Toolkit** | State management with async thunks |
+| **PokeAPI** | Pokemon data source |
+
+## Project Structure
+
+```
+pokedex-app/
+├── app/                    # Next.js App Router
+│   ├── layout.tsx         # Root layout with providers
+│   └── page.tsx           # Home page
+├── components/
+│   ├── layout/            # Layout components (Header)
+│   ├── pokemon/           # Pokemon components (Card, Grid)
+│   └── ui/                # Reusable UI (SearchBar, LoadingSpinner)
+├── redux/
+│   ├── features/          # Redux slices
+│   ├── store.ts           # Store configuration
+│   └── hooks.ts           # Typed hooks
+├── types/                 # TypeScript interfaces
+├── lib/                   # Utilities and constants
+└── theme/                 # MUI theme configuration
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18.17 or later
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/pokedex-app.git
+
+# Navigate to the project
+cd pokedex-app
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Architecture Decisions
 
-To learn more about Next.js, take a look at the following resources:
+### State Management
+- **Redux Toolkit** for global state (Pokemon list, loading, errors)
+- **Local state** for UI-only state (search query, current page)
+- Data fetched once and cached - search/pagination run client-side
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Data Flow
+```
+PokeAPI → fetchPokemonList (thunk) → Redux Store → Components
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Component Pattern
+- **Container components** (page.tsx) - handle data fetching and state
+- **Presentational components** (PokemonCard, PokemonGrid) - receive props, render UI
 
-## Deploy on Vercel
+## API Reference
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This app uses the [PokeAPI](https://pokeapi.co/):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Endpoint**: `https://pokeapi.co/api/v2/pokemon?limit=1000`
+- **Pokemon Images**: GitHub sprites repository
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
