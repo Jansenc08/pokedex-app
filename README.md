@@ -8,6 +8,9 @@ A modern, responsive Pokedex application built with Next.js 13+, Material-UI, Re
 ![MUI](https://img.shields.io/badge/MUI-9-007FFF?logo=mui)
 ![Redux](https://img.shields.io/badge/Redux_Toolkit-2.11-purple?logo=redux)
 
+<img width="1906" height="929" alt="image" src="https://github.com/user-attachments/assets/bca953a7-362d-4d5f-b54f-b34043071779" />
+
+
 ## Features
 
 - **Browse Pokemon** - View all 1000+ Pokemon from the PokeAPI
